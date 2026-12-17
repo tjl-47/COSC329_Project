@@ -1,0 +1,62 @@
+{
+  "target_column": "at_risk",
+  "feature_columns": [
+    "assessment_submission_rate",
+    "assessment_mean_score",
+    "vle_total_clicks",
+    "vle_active_days",
+    "vle_distinct_resources",
+    "forum_clicks"
+  ],
+  "cross_validation": "stratified",
+  "trials": 25,
+  "folds": 10,
+  "base_seed": 42,
+  "trial_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66
+  ],
+  "smote_scope": "training_fold_only",
+  "validation_fold_oversampled": false,
+  "metric_std_ddof": 1,
+  "models": [
+    "logistic_regression",
+    "random_forest",
+    "xgboost",
+    "support_vector_machine",
+    "naive_bayes"
+  ],
+  "random_forest_estimators": 100,
+  "xgboost_estimators": 100,
+  "svm_auc_score": "decision_function",
+  "svm_probability_calibration": false,
+  "metric_columns": [
+    "precision",
+    "recall",
+    "f1",
+    "roc_auc"
+  ]
+}

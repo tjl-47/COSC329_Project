@@ -1,0 +1,9 @@
+# OULAD source data and derived student-level records stay local.
+data/raw/*.csv
+data/processed/*.csv
+database_exploration.txt
+
+# Python and temporary evaluation output.
+__pycache__/
+*.py[cod]
+results/smoke_check/

@@ -1,0 +1,101 @@
+OULAD Feature Engineering
+=========================
+
+Prediction point
+----------------
+The prediction is made at a simulated midterm cutoff equal to half of each
+module-presentation length. Every feature is calculated only from assessments
+and VLE activity available on or before that cutoff. Final results and any
+activity after the cutoff are excluded to prevent data leakage.
+
+Labels
+------
+- 1 / At risk: final_result is Fail or Withdrawn
+- 0 / Not at risk: final_result is Pass or Distinction
+
+Final feature list
+------------------
+1. assessment_submission_rate
+   Submitted, non-banked TMA/CMA assessments divided by assessments due before
+   the cutoff.
+
+   Why it is useful: Submission behavior reflects engagement and is available
+   earlier than a final grade.
+
+   Tradeoff: A student with two of three submissions receives the same ratio
+   as a student with four of six submissions. It intentionally standardizes
+   course workload and may lose absolute effort information.
+
+2. assessment_mean_score
+   Mean score on TMA/CMA assessments submitted and graded before the cutoff.
+   Banked assessments and missing scores are excluded from the mean. Missing
+   values are represented as zero in the feature table.
+
+   Why it is useful: Academic performance is a direct early indicator.
+
+   Tradeoff: A score of zero from a missing mean cannot be distinguished from
+   a genuinely low score. The submission-rate feature provides that missing-
+   work context, but future work could replace this zero with a clearer
+   missing/invalid-score indicator.
+
+3. vle_total_clicks
+   Total VLE sum_click values on or before the cutoff.
+
+   Why it is useful: It measures overall volume of course interaction.
+
+   Tradeoff: A few highly concentrated sessions can look as engaged as activity
+   distributed across many days. This is why it is paired with active days.
+
+4. vle_active_days
+   Number of distinct VLE dates on which the student interacted with course
+   material.
+
+   Why it is useful: It distinguishes sustained engagement from a single large
+   burst of clicks.
+
+   Tradeoff: It does not account for gaps in activity or the intensity of work
+   on active days.
+
+5. vle_distinct_resources
+   Number of distinct VLE sites/resources used before the cutoff.
+
+   Why it is useful: It represents breadth of interaction with course material.
+
+   Tradeoff: It can reward broad but shallow interaction and does not measure
+   time spent on a resource.
+
+6. forum_clicks
+   Sum of sum_click values for OULAD activity_type "forumng" before the cutoff.
+
+   Why it is useful: Discussion participation is a direct engagement signal.
+
+   Tradeoff: A click count measures interaction volume, not post quality,
+   sentence content, or whether the student initiated versus responded.
+
+Excluded features
+-----------------
+- Demographics and socioeconomic fields were excluded to keep the feature
+  vector focused on early academic and learning-engagement evidence.
+- Final_result and final grades were excluded because they are prediction
+  targets or future outcomes.
+- Final exams and assessment data after the cutoff were excluded to prevent
+  data leakage.
+- Raw assessments_due and assessments_submitted counts were not retained in
+  the final table because assessment_submission_rate already represents their
+  relationship without adding a highly redundant measure.
+
+Preprocessing decisions
+-----------------------
+- Numeric features use their natural scale and will be normalized by the
+  modeling pipeline when required by an algorithm.
+- Missing VLE activity is represented as zero.
+- Missing assessment submission is represented by a low or zero submission
+  rate and a zero mean score.
+- Categorical module and presentation identifiers are not included as features
+  in the initial model to avoid a course-ID-specific shortcut.
+
+Reference
+---------
+The feature approach follows the OULAD learning-analytics lecture's distinction
+between total counts, distribution across time, submission behavior, and
+resource breadth, as well as the lecture's warning against data leakage.

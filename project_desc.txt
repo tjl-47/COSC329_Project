@@ -1,0 +1,19 @@
+Predict "at-risk" students after an early assessment using the Open University Learning Analytics
+Dataset (OULAD). Explore the dataset to identify courses, students, and their course-level data 
+(engagement with course material, interaction in discussion forums, and assessment data). Massage 
+the data into feature vectors that would be appropriate for classification models. Be careful how you 
+engineer these features because that will impact your performance in the end, so document and discuss 
+tradeoffs you make in this step. Classify your data using random forest, XGBoost, logistic regression, 
+support vector machines, and naive Bayes. When you train the machine learning model, you will notice 
+that most students pass and the model will therefore most likely predict a pass for all students. So 
+use a synthetic minority over-sampling technique (SMOTE) as a precaution. The evaluation metrics include 
+precision, recall, F1, and ROC-AUC score for all your classification algorithms.
+
+    1-person option: Transform the data into features (document choices and tradeoffs), simulate the 
+    midterm "cut-off" to predict final course grade, use 10-fold cross-validation and different splits 
+    to train and test your data for each classification algorithm (remember to use SMOTE for sample 
+    selection during training but not testing), use binary classification for students at risk of 
+    failing or dropping out, repeat this 10-fold cross validation across 25 independent trials with 
+    different random shuffles, report on average and standard deviations on 4 metrics above, include 
+    explanations and meaningful interpretation that reflects the type of data used and how the algorithms 
+    work.
